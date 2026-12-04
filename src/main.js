@@ -97,4 +97,53 @@ productsList.addEventListener('click', event => {
   if (!product) return;
 
   openProductModal(product);
+  console.log(product);
 });
+
+///Етап 4 — Модальне вікно
+
+const modal = document.querySelector('.js-modal');
+const closeButton = document.querySelector('.js-modal-close');
+const modalImage = document.querySelector('.js-modal-image');
+const modalTitle = document.querySelector('.js-modal-title');
+const modalPrice = document.querySelector('.js-modal-price');
+const modalSales = document.querySelector('.js-modal-sales');
+
+function openProductModal(product) {
+  const {
+    name,
+    price,
+    image,
+    sales: { week },
+  } = product;
+
+  modalImage.src = image;
+  modalImage.alt = name;
+  modalTitle.textContent = name;
+  modalPrice.textContent = `${price} грн`;
+  modalSales.textContent = `Продажів за тиждень: ${week}`;
+
+  modal.classList.add('is-open');
+  closeButton.addEventListener('click', closeProductModal);
+  window.addEventListener('keydown', onEscapeKeydown);
+  modal.addEventListener('click', onBackdropClick);
+}
+
+function closeProductModal() {
+  modal.classList.remove('is-open');
+  window.removeEventListener('keydown', onEscapeKeydown);
+  modal.removeEventListener('click', onBackdropClick);
+  closeButton.removeEventListener('click', closeProductModal);
+}
+
+function onEscapeKeydown(event) {
+  if (event.code !== 'Escape') return;
+
+  closeProductModal();
+}
+
+function onBackdropClick(event) {
+  if (event.target === event.currentTarget) {
+    closeProductModal();
+  }
+}
