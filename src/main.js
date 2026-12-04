@@ -65,4 +65,20 @@ const renderProducts = items => {
 };
 productsList.innerHTML = renderProducts(products);
 
-renderProducts(products);
+///Етап 2 — Пошук товарів
+
+const formThis = document.querySelector('.js-search-form');
+
+const handler = event => {
+  event.preventDefault();
+
+  const query = formThis.elements.query.value.trim().toLowerCase();
+
+  const filteredProducts = products.filter(product =>
+    product.name.toLowerCase().includes(query)
+  );
+
+  productsList.innerHTML = renderProducts(filteredProducts);
+};
+
+formThis.addEventListener('submit', handler);
