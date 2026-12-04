@@ -82,3 +82,19 @@ const handler = event => {
 };
 
 formThis.addEventListener('submit', handler);
+
+///Етап 3 — Делегування кліків
+
+productsList.addEventListener('click', event => {
+  const button = event.target.closest('.js-details');
+  if (!button) {
+    return;
+  }
+
+  const idBtn = Number(button.dataset.id);
+
+  const product = products.find(product => product.id === idBtn);
+  if (!product) return;
+
+  openProductModal(product);
+});
